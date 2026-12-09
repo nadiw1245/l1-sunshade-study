@@ -1,0 +1,118 @@
+{
+  "target_insolation_reduction": 0.018,
+  "phase1_dynamics": {
+    "classical_l1_distance_km": 1497623.4,
+    "classical_l1_efolding_days": 22.95,
+    "baseline_beta": 0.02734,
+    "baseline_equilibrium_gm": 2.124,
+    "lyapunov_classical_period_days": 176.42,
+    "lyapunov_srp_period_days": 240.92,
+    "stationkeeping_quiet_dv_m_s_yr": 0.0414,
+    "stationkeeping_1pct_beta_noise_dv_m_s_yr": 37.14
+  },
+  "phase2_optics": {
+    "monthly_efficiency_at_1p5_gm": 0.6895,
+    "monthly_efficiency_at_3p0_gm": 0.2475,
+    "required_area_1p5_gm_million_km2": 3.361,
+    "solid_disk_radius_km": 1034.3,
+    "penumbra_radius_at_earth_km": 8091.1,
+    "peak_dimming_percent": 2.739
+  },
+  "phase3_climate": {
+    "ebm_calibrated_emissivity": 0.6105,
+    "planck_climate_sensitivity_k": 1.115,
+    "shade_fraction_to_cancel_2xco2": 0.01557,
+    "max_warming_rate_k_per_decade": {
+      "a) no shade": 0.0806,
+      "b) full shade switched on": 0.0812,
+      "c) shade deployed over 20 yr": 0.0806,
+      "d) shade fails (termination shock)": 1.1161
+    },
+    "latitude_shade_fraction_2xco2": 0.01587,
+    "latitude_pole_residual_k": 0.409,
+    "latitude_equator_residual_k": -0.208
+  },
+  "phase4_engineering": {
+    "designs": [
+      {
+        "name": "Early glass screen",
+        "q": 0.08,
+        "sigma_g_m2": 30.0,
+        "beta": 0.00408,
+        "distance_gm": 1.569,
+        "efficiency": 0.6553,
+        "area_million_km2": 3.503,
+        "mass_mt": 105.08,
+        "angel_2006_mt": 100.0,
+        "starship_launches_self": 1050847,
+        "starship_launches_chemical": 2182873
+      },
+      {
+        "name": "Baseline refractive flyer",
+        "q": 0.1,
+        "sigma_g_m2": 5.6,
+        "beta": 0.02734,
+        "distance_gm": 2.124,
+        "efficiency": 0.4524,
+        "area_million_km2": 5.074,
+        "mass_mt": 28.41,
+        "angel_2006_mt": 27.0,
+        "starship_launches_self": 284147,
+        "starship_launches_chemical": 590245
+      },
+      {
+        "name": "Ultra-light flyer",
+        "q": 0.032,
+        "sigma_g_m2": 2.5,
+        "beta": 0.0196,
+        "distance_gm": 1.909,
+        "efficiency": 0.5253,
+        "area_million_km2": 4.37,
+        "mass_mt": 10.92,
+        "angel_2006_mt": 11.0,
+        "starship_launches_self": 109240,
+        "starship_launches_chemical": 226919
+      },
+      {
+        "name": "Reflective foil",
+        "q": 1.0,
+        "sigma_g_m2": 40.0,
+        "beta": 0.03828,
+        "distance_gm": 2.482,
+        "efficiency": 0.3495,
+        "area_million_km2": 6.567,
+        "mass_mt": 262.67,
+        "angel_2006_mt": 270.0,
+        "starship_launches_self": 2626710,
+        "starship_launches_chemical": 5456336
+      }
+    ],
+    "sensitivity": {
+      "f": {
+        "elasticity": 1.0,
+        "mass_low_mt": 25.38,
+        "mass_high_mt": 31.02
+      },
+      "sigma": {
+        "elasticity": 0.4136,
+        "mass_low_mt": 27.135,
+        "mass_high_mt": 29.483
+      },
+      "q": {
+        "elasticity": 0.576,
+        "mass_low_mt": 26.673,
+        "mass_high_mt": 29.941
+      },
+      "u": {
+        "elasticity": -0.1272,
+        "mass_low_mt": 28.556,
+        "mass_high_mt": 27.836
+      },
+      "wobble": {
+        "elasticity": 0.1907,
+        "mass_low_mt": 27.719,
+        "mass_high_mt": 28.801
+      }
+    }
+  }
+}
