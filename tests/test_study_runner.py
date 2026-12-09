@@ -1,7 +1,8 @@
-"""End-to-end integration validation for scripts/run_study.py."""
+"""End-to-end integration validation for scripts/run_study.py and animations."""
 import json
+from PIL import Image
 
-from scripts import run_study
+from scripts import generate_animations, run_study
 
 
 def test_compute_study_results_consistency():
@@ -34,3 +35,17 @@ def test_cli_generates_json_and_figures(tmp_path):
     produced = {p.name for p in figs_dir.glob("*.png")}
     assert produced == expected
     assert all(p.stat().st_size > 15_000 for p in figs_dir.glob("*.png"))
+
+
+def test_animation_generators_produce_valid_multiframe_gifs(tmp_path):
+    gif_paths = [
+        generate_animations.build_orbital_animation(tmp_path, n_frames=6),
+        generate_animations.build_penumbra_animation(tmp_path, n_frames=6),
+        generate_animations.build_climate_animation(tmp_path, n_frames=6),
+    ]
+    for path in gif_paths:
+        assert path.exists() and path.stat().st_size > 10_000
+        with Image.open(path) as img:
+            assert img.format == "GIF"
+            assert getattr(img, "n_frames", 1) == 6
+

@@ -32,15 +32,20 @@ from src.dynamics import cr3bp, stationkeeping as sk
 from src.engineering import budget
 from src.optics import shadow
 
-# Clean publication styling
+# Sleek dark-observatory aerospace palette (matches animated figures)
 PALETTE = {
-    "navy": "#1B365D",
-    "teal": "#008080",
-    "amber": "#D97706",
-    "crimson": "#C81E1E",
-    "slate": "#475569",
-    "purple": "#6D28D9",
-    "grid": "#E2E8F0",
+    "bg_fig": "#070B14",
+    "bg_ax": "#0D1322",
+    "edge": "#26334D",
+    "text": "#F1F5F9",
+    "muted": "#94A3B8",
+    "navy": "#38BDF8",
+    "teal": "#34D399",
+    "amber": "#FBBF24",
+    "crimson": "#FB7185",
+    "slate": "#94A3B8",
+    "purple": "#A78BFA",
+    "grid": "#1B263B",
 }
 
 ANGEL_REFERENCE_DESIGNS = (
@@ -53,21 +58,27 @@ ANGEL_REFERENCE_DESIGNS = (
 
 def _configure_matplotlib() -> None:
     plt.rcParams.update({
-        "figure.facecolor": "white",
-        "axes.facecolor": "white",
-        "axes.edgecolor": "#94A3B8",
-        "axes.linewidth": 0.9,
+        "figure.facecolor": PALETTE["bg_fig"],
+        "axes.facecolor": PALETTE["bg_ax"],
+        "axes.edgecolor": PALETTE["edge"],
+        "axes.labelcolor": PALETTE["text"],
+        "axes.titlecolor": PALETTE["text"],
+        "axes.linewidth": 1.0,
         "axes.grid": True,
         "grid.color": PALETTE["grid"],
         "grid.linestyle": "--",
         "grid.linewidth": 0.7,
+        "xtick.color": PALETTE["muted"],
+        "ytick.color": PALETTE["muted"],
+        "text.color": PALETTE["text"],
         "font.size": 10,
         "axes.titlesize": 11.5,
         "axes.titleweight": "bold",
         "axes.labelsize": 10,
         "legend.frameon": True,
-        "legend.facecolor": "white",
-        "legend.edgecolor": "#CBD5E1",
+        "legend.facecolor": "#0B1120",
+        "legend.edgecolor": PALETTE["edge"],
+        "legend.labelcolor": PALETTE["text"],
         "legend.fontsize": 8.8,
         "savefig.dpi": 200,
     })
@@ -270,7 +281,7 @@ def render_figures(payload: dict, figures_dir: Path) -> list[Path]:
     x_eq_srp = cr3bp.l1_position(sys_em.mu, payload["beta_base"])
     ax2.plot((y_srp[0] - x_eq_srp) * sys_em.length / 1e6, y_srp[1] * sys_em.length / 1e6,
              color=PALETTE["crimson"], lw=2.0, ls="--", label=f"SRP Lyapunov ($\\beta$={payload['beta_base']:.3f})")
-    ax2.scatter([0.0], [0.0], color="black", marker="+", s=70, zorder=6, label="Equilibrium point")
+    ax2.scatter([0.0], [0.0], color=PALETTE["text"], marker="+", s=70, zorder=6, label="Equilibrium point")
     ax2.set_xlabel("$x - x_{\\mathrm{eq}}$ [thousand km, + toward Earth]")
     ax2.set_ylabel("$y$ [thousand km]")
     ax2.set_title("Planar Lyapunov Orbits (Differential Correction)")
@@ -364,11 +375,11 @@ def render_figures(payload: dict, figures_dir: Path) -> list[Path]:
     for q_val, (sigmas, masses) in payload["trade_curves"].items():
         ax1.plot(sigmas, masses, color=q_colors[q_val], lw=2.2, label=f"$Q = {q_val:g}$")
     for row in payload["design_rows"]:
-        ax1.scatter([row["sigma_g_m2"]], [row["mass_mt"]], color="black", s=45, zorder=6)
+        ax1.scatter([row["sigma_g_m2"]], [row["mass_mt"]], color="#FFFFFF", edgecolor=PALETTE["bg_fig"], lw=1.0, s=55, zorder=6)
     ax1.annotate("Baseline\n(27 Mt)", xy=(5.6, 27.0), xytext=(8.5, 16.0), fontsize=8.5,
-                 arrowprops=dict(arrowstyle="->", color="black"))
+                 arrowprops=dict(arrowstyle="->", color="#FFFFFF"))
     ax1.annotate("Reflective foil\n(270 Mt)", xy=(40.0, 270.0), xytext=(12.0, 340.0), fontsize=8.5,
-                 arrowprops=dict(arrowstyle="->", color="black"))
+                 arrowprops=dict(arrowstyle="->", color="#FFFFFF"))
     ax1.set_xscale("log")
     ax1.set_yscale("log")
     ax1.set_xticks([2, 5, 10, 20, 40, 80])
@@ -422,6 +433,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--figures-dir", type=Path, default=ROOT / "figures",
                         help="Directory to write publication PNG figures")
     parser.add_argument("--no-plots", action="store_true", help="Skip figure rendering and only write JSON summary")
+    parser.add_argument("--animations", action="store_true", help="Also generate animated GIF figures")
     args = parser.parse_args(argv)
 
     summary, payload = compute_study_results(f_target=args.f_target)
@@ -431,6 +443,9 @@ def main(argv: list[str] | None = None) -> int:
     saved_figs: list[Path] = []
     if not args.no_plots:
         saved_figs = render_figures(payload, args.figures_dir)
+    if args.animations:
+        from scripts.generate_animations import generate_all_animations
+        saved_figs.extend(generate_all_animations(args.figures_dir))
 
     print(f"Wrote study summary: {args.results_path}")
     for p in saved_figs:
