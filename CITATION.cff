@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "l1-sunshade-study: Physics-Based Study of a Space Sunshade near Sun-Earth L1"
+message: "If you use this software or reference its numerical benchmarks, please cite it as below."
+type: software
+authors:
+  - given-names: Nadiw
+    family-names: Nethmaka
+repository-code: "https://github.com/nadiw1245/l1-sunshade-study"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-09"
+keywords:
+  - lagrange-point
+  - cr3bp
+  - solar-radiation-pressure
+  - space-sunshade
+  - energy-balance-model
+  - astrodynamics
